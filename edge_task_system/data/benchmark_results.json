@@ -1,0 +1,234 @@
+{
+  "summary": {
+    "total": 20,
+    "valid": 15,
+    "hallucinated": 0,
+    "no_reply": 5,
+    "hallucination_rate": 0.0,
+    "success_rate": 75.0,
+    "avg_latency_ms": 2139,
+    "timestamp": "2026-03-23T20:57:49.135023+00:00"
+  },
+  "tasks": [
+    {
+      "index": 1,
+      "task_id": "BENCH_01_1774299266",
+      "task_type": "video_processing",
+      "region": "north",
+      "chosen": "E1",
+      "valid": true,
+      "reason": "valid",
+      "got_reply": true,
+      "latency_ms": 1679
+    },
+    {
+      "index": 2,
+      "task_id": "BENCH_02_1774299275",
+      "task_type": "image_classification",
+      "region": "north",
+      "chosen": "E1",
+      "valid": true,
+      "reason": "valid",
+      "got_reply": true,
+      "latency_ms": 621
+    },
+    {
+      "index": 3,
+      "task_id": "BENCH_03_1774299284",
+      "task_type": "video_processing",
+      "region": "north",
+      "chosen": "E1",
+      "valid": true,
+      "reason": "valid",
+      "got_reply": true,
+      "latency_ms": 697
+    },
+    {
+      "index": 4,
+      "task_id": "BENCH_04_1774299293",
+      "task_type": "ml_inference",
+      "region": "south",
+      "chosen": "none",
+      "valid": false,
+      "reason": "no decision received (timeout or no candidates)",
+      "got_reply": false,
+      "latency_ms": 6002
+    },
+    {
+      "index": 5,
+      "task_id": "BENCH_05_1774299307",
+      "task_type": "image_classification",
+      "region": "north",
+      "chosen": "E1",
+      "valid": true,
+      "reason": "valid",
+      "got_reply": true,
+      "latency_ms": 841
+    },
+    {
+      "index": 6,
+      "task_id": "BENCH_06_1774299316",
+      "task_type": "ml_inference",
+      "region": "south",
+      "chosen": "none",
+      "valid": false,
+      "reason": "no decision received (timeout or no candidates)",
+      "got_reply": false,
+      "latency_ms": 6010
+    },
+    {
+      "index": 7,
+      "task_id": "BENCH_07_1774299330",
+      "task_type": "ml_inference",
+      "region": "south",
+      "chosen": "none",
+      "valid": false,
+      "reason": "no decision received (timeout or no candidates)",
+      "got_reply": false,
+      "latency_ms": 6004
+    },
+    {
+      "index": 8,
+      "task_id": "BENCH_08_1774299344",
+      "task_type": "video_processing",
+      "region": "north",
+      "chosen": "E1",
+      "valid": true,
+      "reason": "valid",
+      "got_reply": true,
+      "latency_ms": 1450
+    },
+    {
+      "index": 9,
+      "task_id": "BENCH_09_1774299353",
+      "task_type": "ml_inference",
+      "region": "south",
+      "chosen": "E3",
+      "valid": true,
+      "reason": "valid",
+      "got_reply": true,
+      "latency_ms": 697
+    },
+    {
+      "index": 10,
+      "task_id": "BENCH_10_1774299362",
+      "task_type": "ml_inference",
+      "region": "south",
+      "chosen": "none",
+      "valid": false,
+      "reason": "no decision received (timeout or no candidates)",
+      "got_reply": false,
+      "latency_ms": 6005
+    },
+    {
+      "index": 11,
+      "task_id": "BENCH_11_1774299376",
+      "task_type": "image_classification",
+      "region": "north",
+      "chosen": "E1",
+      "valid": true,
+      "reason": "valid",
+      "got_reply": true,
+      "latency_ms": 647
+    },
+    {
+      "index": 12,
+      "task_id": "BENCH_12_1774299384",
+      "task_type": "ml_inference",
+      "region": "south",
+      "chosen": "E4",
+      "valid": true,
+      "reason": "valid",
+      "got_reply": true,
+      "latency_ms": 730
+    },
+    {
+      "index": 13,
+      "task_id": "BENCH_13_1774299393",
+      "task_type": "video_processing",
+      "region": "north",
+      "chosen": "E1",
+      "valid": true,
+      "reason": "valid",
+      "got_reply": true,
+      "latency_ms": 1573
+    },
+    {
+      "index": 14,
+      "task_id": "BENCH_14_1774299403",
+      "task_type": "image_classification",
+      "region": "north",
+      "chosen": "E1",
+      "valid": true,
+      "reason": "valid",
+      "got_reply": true,
+      "latency_ms": 597
+    },
+    {
+      "index": 15,
+      "task_id": "BENCH_15_1774299411",
+      "task_type": "ml_inference",
+      "region": "south",
+      "chosen": "E4",
+      "valid": true,
+      "reason": "valid",
+      "got_reply": true,
+      "latency_ms": 870
+    },
+    {
+      "index": 16,
+      "task_id": "BENCH_16_1774299420",
+      "task_type": "ml_inference",
+      "region": "south",
+      "chosen": "E4",
+      "valid": true,
+      "reason": "valid",
+      "got_reply": true,
+      "latency_ms": 633
+    },
+    {
+      "index": 17,
+      "task_id": "BENCH_17_1774299429",
+      "task_type": "ml_inference",
+      "region": "south",
+      "chosen": "none",
+      "valid": false,
+      "reason": "no decision received (timeout or no candidates)",
+      "got_reply": false,
+      "latency_ms": 6001
+    },
+    {
+      "index": 18,
+      "task_id": "BENCH_18_1774299443",
+      "task_type": "image_classification",
+      "region": "north",
+      "chosen": "E1",
+      "valid": true,
+      "reason": "valid",
+      "got_reply": true,
+      "latency_ms": 625
+    },
+    {
+      "index": 19,
+      "task_id": "BENCH_19_1774299451",
+      "task_type": "video_processing",
+      "region": "north",
+      "chosen": "E1",
+      "valid": true,
+      "reason": "valid",
+      "got_reply": true,
+      "latency_ms": 497
+    },
+    {
+      "index": 20,
+      "task_id": "BENCH_20_1774299460",
+      "task_type": "video_processing",
+      "region": "north",
+      "chosen": "E1",
+      "valid": true,
+      "reason": "valid",
+      "got_reply": true,
+      "latency_ms": 607
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Secrets
+.env
+*.env
+edge_task_system/.env
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+
+# Local databases / generated files
+*.sqlite3
+*.db
+
+# Optional generated vector DB
+edge_task_system/data/chroma_db/

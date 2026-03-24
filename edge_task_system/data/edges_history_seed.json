@@ -1,0 +1,562 @@
+[
+  {
+    "edge_id": "E1", "task_type": "video_processing",
+    "task_description": "Transcode 4K video to H264, high priority",
+    "predicted_duration": 12, "actual_duration": 11, "success": true,
+    "cpu_used": 3.8, "ram_used": 7.2, "timestamp": "2024-01-10T08:00:00",
+    "text_summary": "Edge E1 north zone ran video_processing task, predicted 12s actual 11s, success, used 3.8 CPU and 7.2GB RAM"
+  },
+  {
+    "edge_id": "E1", "task_type": "video_processing",
+    "task_description": "Transcode live stream to multiple resolutions",
+    "predicted_duration": 15, "actual_duration": 14, "success": true,
+    "cpu_used": 4.1, "ram_used": 6.8, "timestamp": "2024-01-10T09:00:00",
+    "text_summary": "Edge E1 north zone ran video_processing task, predicted 15s actual 14s, success, used 4.1 CPU and 6.8GB RAM"
+  },
+  {
+    "edge_id": "E1", "task_type": "video_processing",
+    "task_description": "Compress and encode HD video for streaming",
+    "predicted_duration": 10, "actual_duration": 12, "success": true,
+    "cpu_used": 3.5, "ram_used": 6.1, "timestamp": "2024-01-11T08:00:00",
+    "text_summary": "Edge E1 north zone ran video_processing task, predicted 10s actual 12s, success, used 3.5 CPU and 6.1GB RAM"
+  },
+  {
+    "edge_id": "E1", "task_type": "video_processing",
+    "task_description": "Batch convert video files to MP4 format",
+    "predicted_duration": 14, "actual_duration": 14, "success": true,
+    "cpu_used": 4.0, "ram_used": 7.0, "timestamp": "2024-01-12T08:00:00",
+    "text_summary": "Edge E1 north zone ran video_processing task, predicted 14s actual 14s, success, used 4.0 CPU and 7.0GB RAM"
+  },
+  {
+    "edge_id": "E1", "task_type": "video_processing",
+    "task_description": "Extract frames from video at high resolution",
+    "predicted_duration": 8, "actual_duration": 9, "success": false,
+    "cpu_used": 5.2, "ram_used": 9.1, "timestamp": "2024-01-13T08:00:00",
+    "text_summary": "Edge E1 north zone ran video_processing task, predicted 8s actual 9s, failed due to RAM spike, used 5.2 CPU and 9.1GB RAM"
+  },
+  {
+    "edge_id": "E1", "task_type": "image_classification",
+    "task_description": "Classify batch of 500 images with CNN",
+    "predicted_duration": 5, "actual_duration": 5, "success": true,
+    "cpu_used": 1.9, "ram_used": 3.4, "timestamp": "2024-01-10T10:00:00",
+    "text_summary": "Edge E1 north zone ran image_classification task, predicted 5s actual 5s, success, used 1.9 CPU and 3.4GB RAM"
+  },
+  {
+    "edge_id": "E1", "task_type": "image_classification",
+    "task_description": "Classify satellite images for land use detection",
+    "predicted_duration": 6, "actual_duration": 6, "success": true,
+    "cpu_used": 2.1, "ram_used": 3.8, "timestamp": "2024-01-11T10:00:00",
+    "text_summary": "Edge E1 north zone ran image_classification task, predicted 6s actual 6s, success, used 2.1 CPU and 3.8GB RAM"
+  },
+  {
+    "edge_id": "E1", "task_type": "image_classification",
+    "task_description": "Medical image classification for anomaly detection",
+    "predicted_duration": 7, "actual_duration": 7, "success": true,
+    "cpu_used": 2.3, "ram_used": 4.1, "timestamp": "2024-01-12T10:00:00",
+    "text_summary": "Edge E1 north zone ran image_classification task, predicted 7s actual 7s, success, used 2.3 CPU and 4.1GB RAM"
+  },
+  {
+    "edge_id": "E1", "task_type": "image_classification",
+    "task_description": "Traffic camera image classification pipeline",
+    "predicted_duration": 5, "actual_duration": 6, "success": true,
+    "cpu_used": 2.0, "ram_used": 3.6, "timestamp": "2024-01-13T10:00:00",
+    "text_summary": "Edge E1 north zone ran image_classification task, predicted 5s actual 6s, success, used 2.0 CPU and 3.6GB RAM"
+  },
+  {
+    "edge_id": "E1", "task_type": "image_classification",
+    "task_description": "Classify product images for e-commerce catalog",
+    "predicted_duration": 4, "actual_duration": 5, "success": true,
+    "cpu_used": 1.8, "ram_used": 3.2, "timestamp": "2024-01-14T10:00:00",
+    "text_summary": "Edge E1 north zone ran image_classification task, predicted 4s actual 5s, success, used 1.8 CPU and 3.2GB RAM"
+  },
+  {
+    "edge_id": "E1", "task_type": "compression",
+    "task_description": "Compress large dataset archive before upload",
+    "predicted_duration": 10, "actual_duration": 11, "success": true,
+    "cpu_used": 2.8, "ram_used": 5.1, "timestamp": "2024-01-10T11:00:00",
+    "text_summary": "Edge E1 north zone ran compression task, predicted 10s actual 11s, success, used 2.8 CPU and 5.1GB RAM"
+  },
+  {
+    "edge_id": "E1", "task_type": "compression",
+    "task_description": "Compress log files using lossless algorithm",
+    "predicted_duration": 8, "actual_duration": 8, "success": true,
+    "cpu_used": 2.5, "ram_used": 4.8, "timestamp": "2024-01-11T11:00:00",
+    "text_summary": "Edge E1 north zone ran compression task, predicted 8s actual 8s, success, used 2.5 CPU and 4.8GB RAM"
+  },
+  {
+    "edge_id": "E1", "task_type": "compression",
+    "task_description": "Archive and compress sensor data for cold storage",
+    "predicted_duration": 12, "actual_duration": 13, "success": true,
+    "cpu_used": 3.1, "ram_used": 5.6, "timestamp": "2024-01-12T11:00:00",
+    "text_summary": "Edge E1 north zone ran compression task, predicted 12s actual 13s, success, used 3.1 CPU and 5.6GB RAM"
+  },
+  {
+    "edge_id": "E1", "task_type": "compression",
+    "task_description": "Compress backup files before transmission",
+    "predicted_duration": 9, "actual_duration": 10, "success": false,
+    "cpu_used": 3.8, "ram_used": 7.2, "timestamp": "2024-01-13T11:00:00",
+    "text_summary": "Edge E1 north zone ran compression task, predicted 9s actual 10s, failed due to CPU spike, used 3.8 CPU and 7.2GB RAM"
+  },
+  {
+    "edge_id": "E1", "task_type": "compression",
+    "task_description": "Compress image dataset for efficient storage",
+    "predicted_duration": 7, "actual_duration": 7, "success": true,
+    "cpu_used": 2.2, "ram_used": 4.3, "timestamp": "2024-01-14T11:00:00",
+    "text_summary": "Edge E1 north zone ran compression task, predicted 7s actual 7s, success, used 2.2 CPU and 4.3GB RAM"
+  },
+  {
+    "edge_id": "E2", "task_type": "image_classification",
+    "task_description": "Classify 500 images using lightweight CNN model",
+    "predicted_duration": 5, "actual_duration": 8, "success": false,
+    "cpu_used": 3.8, "ram_used": 7.6, "timestamp": "2024-01-10T08:30:00",
+    "text_summary": "Edge E2 north zone ran image_classification task, predicted 5s actual 8s, failed due to RAM spike, used 3.8 CPU and 7.6GB RAM"
+  },
+  {
+    "edge_id": "E2", "task_type": "image_classification",
+    "task_description": "Classify drone footage images for survey",
+    "predicted_duration": 6, "actual_duration": 7, "success": true,
+    "cpu_used": 2.4, "ram_used": 4.2, "timestamp": "2024-01-11T08:30:00",
+    "text_summary": "Edge E2 north zone ran image_classification task, predicted 6s actual 7s, success, used 2.4 CPU and 4.2GB RAM"
+  },
+  {
+    "edge_id": "E2", "task_type": "image_classification",
+    "task_description": "Classify retail shelf images for inventory",
+    "predicted_duration": 5, "actual_duration": 5, "success": true,
+    "cpu_used": 2.0, "ram_used": 3.8, "timestamp": "2024-01-12T08:30:00",
+    "text_summary": "Edge E2 north zone ran image_classification task, predicted 5s actual 5s, success, used 2.0 CPU and 3.8GB RAM"
+  },
+  {
+    "edge_id": "E2", "task_type": "image_classification",
+    "task_description": "Real-time image classification for security system",
+    "predicted_duration": 4, "actual_duration": 6, "success": false,
+    "cpu_used": 3.5, "ram_used": 6.9, "timestamp": "2024-01-13T08:30:00",
+    "text_summary": "Edge E2 north zone ran image_classification task, predicted 4s actual 6s, failed due to overload, used 3.5 CPU and 6.9GB RAM"
+  },
+  {
+    "edge_id": "E2", "task_type": "image_classification",
+    "task_description": "Classify agricultural images for crop monitoring",
+    "predicted_duration": 5, "actual_duration": 5, "success": true,
+    "cpu_used": 1.9, "ram_used": 3.5, "timestamp": "2024-01-14T08:30:00",
+    "text_summary": "Edge E2 north zone ran image_classification task, predicted 5s actual 5s, success, used 1.9 CPU and 3.5GB RAM"
+  },
+  {
+    "edge_id": "E2", "task_type": "data_aggregation",
+    "task_description": "Aggregate sensor data from IoT network",
+    "predicted_duration": 6, "actual_duration": 7, "success": true,
+    "cpu_used": 2.1, "ram_used": 3.8, "timestamp": "2024-01-10T09:30:00",
+    "text_summary": "Edge E2 north zone ran data_aggregation task, predicted 6s actual 7s, success, used 2.1 CPU and 3.8GB RAM"
+  },
+  {
+    "edge_id": "E2", "task_type": "data_aggregation",
+    "task_description": "Aggregate weather station readings across region",
+    "predicted_duration": 5, "actual_duration": 5, "success": true,
+    "cpu_used": 1.8, "ram_used": 3.2, "timestamp": "2024-01-11T09:30:00",
+    "text_summary": "Edge E2 north zone ran data_aggregation task, predicted 5s actual 5s, success, used 1.8 CPU and 3.2GB RAM"
+  },
+  {
+    "edge_id": "E2", "task_type": "data_aggregation",
+    "task_description": "Aggregate smart meter data for energy analysis",
+    "predicted_duration": 7, "actual_duration": 8, "success": true,
+    "cpu_used": 2.3, "ram_used": 4.1, "timestamp": "2024-01-12T09:30:00",
+    "text_summary": "Edge E2 north zone ran data_aggregation task, predicted 7s actual 8s, success, used 2.3 CPU and 4.1GB RAM"
+  },
+  {
+    "edge_id": "E2", "task_type": "data_aggregation",
+    "task_description": "Aggregate traffic sensor data for congestion analysis",
+    "predicted_duration": 6, "actual_duration": 9, "success": false,
+    "cpu_used": 3.6, "ram_used": 6.8, "timestamp": "2024-01-13T09:30:00",
+    "text_summary": "Edge E2 north zone ran data_aggregation task, predicted 6s actual 9s, failed due to RAM spike, used 3.6 CPU and 6.8GB RAM"
+  },
+  {
+    "edge_id": "E2", "task_type": "data_aggregation",
+    "task_description": "Aggregate industrial machine telemetry data",
+    "predicted_duration": 5, "actual_duration": 6, "success": true,
+    "cpu_used": 1.9, "ram_used": 3.6, "timestamp": "2024-01-14T09:30:00",
+    "text_summary": "Edge E2 north zone ran data_aggregation task, predicted 5s actual 6s, success, used 1.9 CPU and 3.6GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "ml_inference",
+    "task_description": "Object detection on batch of images, high RAM required",
+    "predicted_duration": 8, "actual_duration": 9, "success": true,
+    "cpu_used": 5.9, "ram_used": 11.2, "timestamp": "2024-01-10T08:00:00",
+    "text_summary": "Edge E3 south zone ran ml_inference task, predicted 8s actual 9s, success, used 5.9 CPU and 11.2GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "ml_inference",
+    "task_description": "Real-time anomaly detection on network traffic",
+    "predicted_duration": 4, "actual_duration": 5, "success": true,
+    "cpu_used": 7.8, "ram_used": 15.1, "timestamp": "2024-01-10T10:00:00",
+    "text_summary": "Edge E3 south zone ran ml_inference task, predicted 4s actual 5s, success, used 7.8 CPU and 15.1GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "ml_inference",
+    "task_description": "Run NLP sentiment analysis on large text corpus",
+    "predicted_duration": 6, "actual_duration": 6, "success": true,
+    "cpu_used": 6.4, "ram_used": 12.8, "timestamp": "2024-01-11T08:00:00",
+    "text_summary": "Edge E3 south zone ran ml_inference task, predicted 6s actual 6s, success, used 6.4 CPU and 12.8GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "ml_inference",
+    "task_description": "Run pose estimation model on video stream",
+    "predicted_duration": 9, "actual_duration": 10, "success": true,
+    "cpu_used": 8.1, "ram_used": 16.2, "timestamp": "2024-01-12T08:00:00",
+    "text_summary": "Edge E3 south zone ran ml_inference task, predicted 9s actual 10s, success, used 8.1 CPU and 16.2GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "ml_inference",
+    "task_description": "Fraud detection inference on financial transactions",
+    "predicted_duration": 5, "actual_duration": 7, "success": false,
+    "cpu_used": 9.2, "ram_used": 18.4, "timestamp": "2024-01-13T08:00:00",
+    "text_summary": "Edge E3 south zone ran ml_inference task, predicted 5s actual 7s, failed due to overload, used 9.2 CPU and 18.4GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "video_processing",
+    "task_description": "Transcode 4K video file to H264",
+    "predicted_duration": 10, "actual_duration": 10, "success": true,
+    "cpu_used": 6.2, "ram_used": 9.8, "timestamp": "2024-01-10T11:00:00",
+    "text_summary": "Edge E3 south zone ran video_processing task, predicted 10s actual 10s, success, used 6.2 CPU and 9.8GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "video_processing",
+    "task_description": "Process drone footage for 3D reconstruction",
+    "predicted_duration": 18, "actual_duration": 17, "success": true,
+    "cpu_used": 7.1, "ram_used": 14.2, "timestamp": "2024-01-11T11:00:00",
+    "text_summary": "Edge E3 south zone ran video_processing task, predicted 18s actual 17s, success, used 7.1 CPU and 14.2GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "video_processing",
+    "task_description": "Stabilize and enhance surveillance video",
+    "predicted_duration": 12, "actual_duration": 11, "success": true,
+    "cpu_used": 5.8, "ram_used": 11.6, "timestamp": "2024-01-12T11:00:00",
+    "text_summary": "Edge E3 south zone ran video_processing task, predicted 12s actual 11s, success, used 5.8 CPU and 11.6GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "video_processing",
+    "task_description": "Encode live sports event to multiple bitrates",
+    "predicted_duration": 20, "actual_duration": 22, "success": true,
+    "cpu_used": 8.4, "ram_used": 16.8, "timestamp": "2024-01-13T11:00:00",
+    "text_summary": "Edge E3 south zone ran video_processing task, predicted 20s actual 22s, success, used 8.4 CPU and 16.8GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "video_processing",
+    "task_description": "Convert batch of security camera feeds",
+    "predicted_duration": 15, "actual_duration": 16, "success": false,
+    "cpu_used": 9.8, "ram_used": 19.6, "timestamp": "2024-01-14T11:00:00",
+    "text_summary": "Edge E3 south zone ran video_processing task, predicted 15s actual 16s, failed due to memory exhaustion, used 9.8 CPU and 19.6GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "data_aggregation",
+    "task_description": "Aggregate large-scale IoT sensor network data",
+    "predicted_duration": 7, "actual_duration": 7, "success": true,
+    "cpu_used": 4.2, "ram_used": 8.4, "timestamp": "2024-01-10T12:00:00",
+    "text_summary": "Edge E3 south zone ran data_aggregation task, predicted 7s actual 7s, success, used 4.2 CPU and 8.4GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "data_aggregation",
+    "task_description": "Aggregate real-time stock market data feeds",
+    "predicted_duration": 5, "actual_duration": 5, "success": true,
+    "cpu_used": 3.8, "ram_used": 7.6, "timestamp": "2024-01-11T12:00:00",
+    "text_summary": "Edge E3 south zone ran data_aggregation task, predicted 5s actual 5s, success, used 3.8 CPU and 7.6GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "data_aggregation",
+    "task_description": "Aggregate hospital patient monitoring data",
+    "predicted_duration": 6, "actual_duration": 6, "success": true,
+    "cpu_used": 4.0, "ram_used": 8.0, "timestamp": "2024-01-12T12:00:00",
+    "text_summary": "Edge E3 south zone ran data_aggregation task, predicted 6s actual 6s, success, used 4.0 CPU and 8.0GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "data_aggregation",
+    "task_description": "Aggregate fleet vehicle telemetry for logistics",
+    "predicted_duration": 8, "actual_duration": 9, "success": true,
+    "cpu_used": 4.5, "ram_used": 9.0, "timestamp": "2024-01-13T12:00:00",
+    "text_summary": "Edge E3 south zone ran data_aggregation task, predicted 8s actual 9s, success, used 4.5 CPU and 9.0GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "data_aggregation",
+    "task_description": "Aggregate environmental monitoring sensor data",
+    "predicted_duration": 5, "actual_duration": 7, "success": false,
+    "cpu_used": 5.8, "ram_used": 11.6, "timestamp": "2024-01-14T12:00:00",
+    "text_summary": "Edge E3 south zone ran data_aggregation task, predicted 5s actual 7s, failed due to network timeout, used 5.8 CPU and 11.6GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "compression",
+    "task_description": "Compress large scientific dataset for archival",
+    "predicted_duration": 14, "actual_duration": 13, "success": true,
+    "cpu_used": 5.2, "ram_used": 10.4, "timestamp": "2024-01-10T13:00:00",
+    "text_summary": "Edge E3 south zone ran compression task, predicted 14s actual 13s, success, used 5.2 CPU and 10.4GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "compression",
+    "task_description": "Compress genomics data for research storage",
+    "predicted_duration": 16, "actual_duration": 15, "success": true,
+    "cpu_used": 5.6, "ram_used": 11.2, "timestamp": "2024-01-11T13:00:00",
+    "text_summary": "Edge E3 south zone ran compression task, predicted 16s actual 15s, success, used 5.6 CPU and 11.2GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "compression",
+    "task_description": "Compress satellite imagery before transmission",
+    "predicted_duration": 18, "actual_duration": 18, "success": true,
+    "cpu_used": 6.0, "ram_used": 12.0, "timestamp": "2024-01-12T13:00:00",
+    "text_summary": "Edge E3 south zone ran compression task, predicted 18s actual 18s, success, used 6.0 CPU and 12.0GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "compression",
+    "task_description": "Compress medical imaging data for telemedicine",
+    "predicted_duration": 12, "actual_duration": 14, "success": false,
+    "cpu_used": 7.2, "ram_used": 14.4, "timestamp": "2024-01-13T13:00:00",
+    "text_summary": "Edge E3 south zone ran compression task, predicted 12s actual 14s, failed due to CPU throttling, used 7.2 CPU and 14.4GB RAM"
+  },
+  {
+    "edge_id": "E3", "task_type": "compression",
+    "task_description": "Compress backup of distributed database",
+    "predicted_duration": 15, "actual_duration": 14, "success": true,
+    "cpu_used": 5.4, "ram_used": 10.8, "timestamp": "2024-01-14T13:00:00",
+    "text_summary": "Edge E3 south zone ran compression task, predicted 15s actual 14s, success, used 5.4 CPU and 10.8GB RAM"
+  },
+  {
+    "edge_id": "E4", "task_type": "ml_inference",
+    "task_description": "Run object detection model on image batch",
+    "predicted_duration": 8, "actual_duration": 8, "success": true,
+    "cpu_used": 5.5, "ram_used": 10.8, "timestamp": "2024-01-10T08:00:00",
+    "text_summary": "Edge E4 south zone ran ml_inference task, predicted 8s actual 8s, success, used 5.5 CPU and 10.8GB RAM"
+  },
+  {
+    "edge_id": "E4", "task_type": "ml_inference",
+    "task_description": "Run facial recognition on security footage",
+    "predicted_duration": 7, "actual_duration": 7, "success": true,
+    "cpu_used": 5.2, "ram_used": 10.4, "timestamp": "2024-01-11T08:00:00",
+    "text_summary": "Edge E4 south zone ran ml_inference task, predicted 7s actual 7s, success, used 5.2 CPU and 10.4GB RAM"
+  },
+  {
+    "edge_id": "E4", "task_type": "ml_inference",
+    "task_description": "Run recommendation model for e-commerce platform",
+    "predicted_duration": 5, "actual_duration": 6, "success": true,
+    "cpu_used": 4.8, "ram_used": 9.6, "timestamp": "2024-01-12T08:00:00",
+    "text_summary": "Edge E4 south zone ran ml_inference task, predicted 5s actual 6s, success, used 4.8 CPU and 9.6GB RAM"
+  },
+  {
+    "edge_id": "E4", "task_type": "ml_inference",
+    "task_description": "Run speech recognition model on audio batch",
+    "predicted_duration": 9, "actual_duration": 11, "success": false,
+    "cpu_used": 7.1, "ram_used": 14.2, "timestamp": "2024-01-13T08:00:00",
+    "text_summary": "Edge E4 south zone ran ml_inference task, predicted 9s actual 11s, failed due to memory limit, used 7.1 CPU and 14.2GB RAM"
+  },
+  {
+    "edge_id": "E4", "task_type": "ml_inference",
+    "task_description": "Run disease classification on medical images",
+    "predicted_duration": 6, "actual_duration": 6, "success": true,
+    "cpu_used": 5.0, "ram_used": 10.0, "timestamp": "2024-01-14T08:00:00",
+    "text_summary": "Edge E4 south zone ran ml_inference task, predicted 6s actual 6s, success, used 5.0 CPU and 10.0GB RAM"
+  },
+  {
+    "edge_id": "E4", "task_type": "image_classification",
+    "task_description": "Classify images from surveillance cameras",
+    "predicted_duration": 5, "actual_duration": 6, "success": true,
+    "cpu_used": 1.8, "ram_used": 3.2, "timestamp": "2024-01-10T09:00:00",
+    "text_summary": "Edge E4 south zone ran image_classification task, predicted 5s actual 6s, success, used 1.8 CPU and 3.2GB RAM"
+  },
+  {
+    "edge_id": "E4", "task_type": "image_classification",
+    "task_description": "Classify factory defect images for quality control",
+    "predicted_duration": 4, "actual_duration": 4, "success": true,
+    "cpu_used": 1.6, "ram_used": 3.0, "timestamp": "2024-01-11T09:00:00",
+    "text_summary": "Edge E4 south zone ran image_classification task, predicted 4s actual 4s, success, used 1.6 CPU and 3.0GB RAM"
+  },
+  {
+    "edge_id": "E4", "task_type": "image_classification",
+    "task_description": "Classify wildlife camera trap images",
+    "predicted_duration": 5, "actual_duration": 5, "success": true,
+    "cpu_used": 1.7, "ram_used": 3.1, "timestamp": "2024-01-12T09:00:00",
+    "text_summary": "Edge E4 south zone ran image_classification task, predicted 5s actual 5s, success, used 1.7 CPU and 3.1GB RAM"
+  },
+  {
+    "edge_id": "E4", "task_type": "image_classification",
+    "task_description": "Classify skin lesion images for dermatology AI",
+    "predicted_duration": 6, "actual_duration": 7, "success": false,
+    "cpu_used": 3.2, "ram_used": 6.4, "timestamp": "2024-01-13T09:00:00",
+    "text_summary": "Edge E4 south zone ran image_classification task, predicted 6s actual 7s, failed due to overload, used 3.2 CPU and 6.4GB RAM"
+  },
+  {
+    "edge_id": "E4", "task_type": "image_classification",
+    "task_description": "Classify aerial images for urban planning",
+    "predicted_duration": 5, "actual_duration": 5, "success": true,
+    "cpu_used": 1.9, "ram_used": 3.4, "timestamp": "2024-01-14T09:00:00",
+    "text_summary": "Edge E4 south zone ran image_classification task, predicted 5s actual 5s, success, used 1.9 CPU and 3.4GB RAM"
+  },
+  {
+    "edge_id": "E5", "task_type": "data_aggregation",
+    "task_description": "Aggregate sensor readings from IoT devices",
+    "predicted_duration": 6, "actual_duration": 9, "success": false,
+    "cpu_used": 3.7, "ram_used": 7.1, "timestamp": "2024-01-10T08:00:00",
+    "text_summary": "Edge E5 east zone ran data_aggregation task, predicted 6s actual 9s, failed due to CPU spike, used 3.7 CPU and 7.1GB RAM"
+  },
+  {
+    "edge_id": "E5", "task_type": "data_aggregation",
+    "task_description": "Aggregate GPS tracking data for logistics fleet",
+    "predicted_duration": 5, "actual_duration": 6, "success": true,
+    "cpu_used": 2.1, "ram_used": 4.0, "timestamp": "2024-01-11T08:00:00",
+    "text_summary": "Edge E5 east zone ran data_aggregation task, predicted 5s actual 6s, success, used 2.1 CPU and 4.0GB RAM"
+  },
+  {
+    "edge_id": "E5", "task_type": "data_aggregation",
+    "task_description": "Aggregate water quality sensor data for utilities",
+    "predicted_duration": 4, "actual_duration": 8, "success": false,
+    "cpu_used": 3.9, "ram_used": 7.4, "timestamp": "2024-01-12T08:00:00",
+    "text_summary": "Edge E5 east zone ran data_aggregation task, predicted 4s actual 8s, failed due to instability, used 3.9 CPU and 7.4GB RAM"
+  },
+  {
+    "edge_id": "E5", "task_type": "data_aggregation",
+    "task_description": "Aggregate smart grid power consumption data",
+    "predicted_duration": 6, "actual_duration": 6, "success": true,
+    "cpu_used": 2.3, "ram_used": 4.4, "timestamp": "2024-01-13T08:00:00",
+    "text_summary": "Edge E5 east zone ran data_aggregation task, predicted 6s actual 6s, success, used 2.3 CPU and 4.4GB RAM"
+  },
+  {
+    "edge_id": "E5", "task_type": "data_aggregation",
+    "task_description": "Aggregate seismic sensor network readings",
+    "predicted_duration": 5, "actual_duration": 11, "success": false,
+    "cpu_used": 3.8, "ram_used": 7.2, "timestamp": "2024-01-14T08:00:00",
+    "text_summary": "Edge E5 east zone ran data_aggregation task, predicted 5s actual 11s, failed due to CPU overload, used 3.8 CPU and 7.2GB RAM"
+  },
+  {
+    "edge_id": "E5", "task_type": "compression",
+    "task_description": "Compress dataset archive before cloud upload",
+    "predicted_duration": 10, "actual_duration": 11, "success": true,
+    "cpu_used": 2.8, "ram_used": 5.4, "timestamp": "2024-01-10T10:00:00",
+    "text_summary": "Edge E5 east zone ran compression task, predicted 10s actual 11s, success, used 2.8 CPU and 5.4GB RAM"
+  },
+  {
+    "edge_id": "E5", "task_type": "compression",
+    "task_description": "Compress edge log files for remote analysis",
+    "predicted_duration": 7, "actual_duration": 9, "success": false,
+    "cpu_used": 3.5, "ram_used": 6.6, "timestamp": "2024-01-11T10:00:00",
+    "text_summary": "Edge E5 east zone ran compression task, predicted 7s actual 9s, failed due to instability, used 3.5 CPU and 6.6GB RAM"
+  },
+  {
+    "edge_id": "E5", "task_type": "compression",
+    "task_description": "Compress telemetry data before satellite upload",
+    "predicted_duration": 8, "actual_duration": 8, "success": true,
+    "cpu_used": 2.6, "ram_used": 5.0, "timestamp": "2024-01-12T10:00:00",
+    "text_summary": "Edge E5 east zone ran compression task, predicted 8s actual 8s, success, used 2.6 CPU and 5.0GB RAM"
+  },
+  {
+    "edge_id": "E5", "task_type": "compression",
+    "task_description": "Compress historical sensor data for archiving",
+    "predicted_duration": 9, "actual_duration": 14, "success": false,
+    "cpu_used": 3.9, "ram_used": 7.3, "timestamp": "2024-01-13T10:00:00",
+    "text_summary": "Edge E5 east zone ran compression task, predicted 9s actual 14s, failed due to CPU spike, used 3.9 CPU and 7.3GB RAM"
+  },
+  {
+    "edge_id": "E5", "task_type": "compression",
+    "task_description": "Compress surveillance video archive for storage",
+    "predicted_duration": 11, "actual_duration": 11, "success": true,
+    "cpu_used": 2.9, "ram_used": 5.6, "timestamp": "2024-01-14T10:00:00",
+    "text_summary": "Edge E5 east zone ran compression task, predicted 11s actual 11s, success, used 2.9 CPU and 5.6GB RAM"
+  },
+  {
+    "edge_id": "E6", "task_type": "ml_inference",
+    "task_description": "Object detection model on high resolution images",
+    "predicted_duration": 8, "actual_duration": 7, "success": true,
+    "cpu_used": 5.8, "ram_used": 11.0, "timestamp": "2024-01-10T08:00:00",
+    "text_summary": "Edge E6 west zone ran ml_inference task, predicted 8s actual 7s, success, used 5.8 CPU and 11.0GB RAM"
+  },
+  {
+    "edge_id": "E6", "task_type": "ml_inference",
+    "task_description": "Run transformer model for text classification",
+    "predicted_duration": 7, "actual_duration": 6, "success": true,
+    "cpu_used": 5.5, "ram_used": 10.4, "timestamp": "2024-01-11T08:00:00",
+    "text_summary": "Edge E6 west zone ran ml_inference task, predicted 7s actual 6s, success, used 5.5 CPU and 10.4GB RAM"
+  },
+  {
+    "edge_id": "E6", "task_type": "ml_inference",
+    "task_description": "Run generative model for image upscaling",
+    "predicted_duration": 10, "actual_duration": 9, "success": true,
+    "cpu_used": 6.2, "ram_used": 11.8, "timestamp": "2024-01-12T08:00:00",
+    "text_summary": "Edge E6 west zone ran ml_inference task, predicted 10s actual 9s, success, used 6.2 CPU and 11.8GB RAM"
+  },
+  {
+    "edge_id": "E6", "task_type": "ml_inference",
+    "task_description": "Run time-series forecasting model on sensor data",
+    "predicted_duration": 6, "actual_duration": 8, "success": false,
+    "cpu_used": 7.4, "ram_used": 14.0, "timestamp": "2024-01-13T08:00:00",
+    "text_summary": "Edge E6 west zone ran ml_inference task, predicted 6s actual 8s, failed due to memory pressure, used 7.4 CPU and 14.0GB RAM"
+  },
+  {
+    "edge_id": "E6", "task_type": "ml_inference",
+    "task_description": "Run graph neural network for social analysis",
+    "predicted_duration": 9, "actual_duration": 8, "success": true,
+    "cpu_used": 5.9, "ram_used": 11.2, "timestamp": "2024-01-14T08:00:00",
+    "text_summary": "Edge E6 west zone ran ml_inference task, predicted 9s actual 8s, success, used 5.9 CPU and 11.2GB RAM"
+  },
+  {
+    "edge_id": "E6", "task_type": "video_processing",
+    "task_description": "Transcode 4K video with hardware acceleration",
+    "predicted_duration": 12, "actual_duration": 10, "success": true,
+    "cpu_used": 4.0, "ram_used": 7.5, "timestamp": "2024-01-10T09:00:00",
+    "text_summary": "Edge E6 west zone ran video_processing task, predicted 12s actual 10s, success, used 4.0 CPU and 7.5GB RAM"
+  },
+  {
+    "edge_id": "E6", "task_type": "video_processing",
+    "task_description": "Encode live concert stream to CDN format",
+    "predicted_duration": 14, "actual_duration": 13, "success": true,
+    "cpu_used": 4.3, "ram_used": 8.1, "timestamp": "2024-01-11T09:00:00",
+    "text_summary": "Edge E6 west zone ran video_processing task, predicted 14s actual 13s, success, used 4.3 CPU and 8.1GB RAM"
+  },
+  {
+    "edge_id": "E6", "task_type": "video_processing",
+    "task_description": "Process body camera footage for law enforcement",
+    "predicted_duration": 10, "actual_duration": 10, "success": true,
+    "cpu_used": 3.8, "ram_used": 7.2, "timestamp": "2024-01-12T09:00:00",
+    "text_summary": "Edge E6 west zone ran video_processing task, predicted 10s actual 10s, success, used 3.8 CPU and 7.2GB RAM"
+  },
+  {
+    "edge_id": "E6", "task_type": "video_processing",
+    "task_description": "Convert 360 degree video for VR headsets",
+    "predicted_duration": 16, "actual_duration": 18, "success": false,
+    "cpu_used": 6.8, "ram_used": 12.8, "timestamp": "2024-01-13T09:00:00",
+    "text_summary": "Edge E6 west zone ran video_processing task, predicted 16s actual 18s, failed due to RAM exhaustion, used 6.8 CPU and 12.8GB RAM"
+  },
+  {
+    "edge_id": "E6", "task_type": "video_processing",
+    "task_description": "Compress and watermark broadcast video content",
+    "predicted_duration": 11, "actual_duration": 10, "success": true,
+    "cpu_used": 3.9, "ram_used": 7.4, "timestamp": "2024-01-14T09:00:00",
+    "text_summary": "Edge E6 west zone ran video_processing task, predicted 11s actual 10s, success, used 3.9 CPU and 7.4GB RAM"
+  },
+  {
+    "edge_id": "E6", "task_type": "image_classification",
+    "task_description": "Batch image classification with high accuracy model",
+    "predicted_duration": 5, "actual_duration": 5, "success": true,
+    "cpu_used": 2.0, "ram_used": 4.0, "timestamp": "2024-01-10T10:00:00",
+    "text_summary": "Edge E6 west zone ran image_classification task, predicted 5s actual 5s, success, used 2.0 CPU and 4.0GB RAM"
+  },
+  {
+    "edge_id": "E6", "task_type": "image_classification",
+    "task_description": "Classify underwater images for marine research",
+    "predicted_duration": 6, "actual_duration": 6, "success": true,
+    "cpu_used": 2.2, "ram_used": 4.2, "timestamp": "2024-01-11T10:00:00",
+    "text_summary": "Edge E6 west zone ran image_classification task, predicted 6s actual 6s, success, used 2.2 CPU and 4.2GB RAM"
+  },
+  {
+    "edge_id": "E6", "task_type": "image_classification",
+    "task_description": "Classify food images for nutrition tracking app",
+    "predicted_duration": 4, "actual_duration": 4, "success": true,
+    "cpu_used": 1.8, "ram_used": 3.6, "timestamp": "2024-01-12T10:00:00",
+    "text_summary": "Edge E6 west zone ran image_classification task, predicted 4s actual 4s, success, used 1.8 CPU and 3.6GB RAM"
+  },
+  {
+    "edge_id": "E6", "task_type": "image_classification",
+    "task_description": "Classify construction site safety images",
+    "predicted_duration": 5, "actual_duration": 6, "success": false,
+    "cpu_used": 3.1, "ram_used": 5.8, "timestamp": "2024-01-13T10:00:00",
+    "text_summary": "Edge E6 west zone ran image_classification task, predicted 5s actual 6s, failed due to CPU spike, used 3.1 CPU and 5.8GB RAM"
+  },
+  {
+    "edge_id": "E6", "task_type": "image_classification",
+    "task_description": "Classify astronomical images for space research",
+    "predicted_duration": 7, "actual_duration": 7, "success": true,
+    "cpu_used": 2.4, "ram_used": 4.6, "timestamp": "2024-01-14T10:00:00",
+    "text_summary": "Edge E6 west zone ran image_classification task, predicted 7s actual 7s, success, used 2.4 CPU and 4.6GB RAM"
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "edge_id": "E1",
+    "region": "north",
+    "zone": "A",
+    "latitude": 36.806,
+    "longitude": 10.181,
+    "cpu_total": 8,
+    "ram_total": 16,
+    "bw_total": 500,
+    "capabilities": ["video_processing", "image_classification", "compression"]
+  },
+  {
+    "edge_id": "E2",
+    "region": "north",
+    "zone": "B",
+    "latitude": 36.819,
+    "longitude": 10.166,
+    "cpu_total": 4,
+    "ram_total": 8,
+    "bw_total": 300,
+    "capabilities": ["image_classification", "data_aggregation"]
+  },
+  {
+    "edge_id": "E3",
+    "region": "south",
+    "zone": "A",
+    "latitude": 33.881,
+    "longitude": 9.537,
+    "cpu_total": 16,
+    "ram_total": 32,
+    "bw_total": 1000,
+    "capabilities": ["ml_inference", "video_processing", "data_aggregation", "compression"]
+  },
+  {
+    "edge_id": "E4",
+    "region": "south",
+    "zone": "B",
+    "latitude": 33.500,
+    "longitude": 9.100,
+    "cpu_total": 8,
+    "ram_total": 16,
+    "bw_total": 400,
+    "capabilities": ["ml_inference", "image_classification"]
+  },
+  {
+    "edge_id": "E5",
+    "region": "east",
+    "zone": "A",
+    "latitude": 33.878,
+    "longitude": 10.097,
+    "cpu_total": 4,
+    "ram_total": 8,
+    "bw_total": 200,
+    "capabilities": ["data_aggregation", "compression"]
+  },
+  {
+    "edge_id": "E6",
+    "region": "west",
+    "zone": "A",
+    "latitude": 36.452,
+    "longitude": 8.782,
+    "cpu_total": 12,
+    "ram_total": 24,
+    "bw_total": 800,
+    "capabilities": ["ml_inference", "video_processing", "image_classification"]
+  }
+]

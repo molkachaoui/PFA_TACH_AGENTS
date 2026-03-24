@@ -1,0 +1,74 @@
+[
+  {
+    "task_id": "T001",
+    "task_type": "video_processing",
+    "description": "Transcode a 4K video file to H264 format, high priority, requires strong CPU and bandwidth",
+    "required_cpu": 4,
+    "required_ram": 8,
+    "required_bw": 200,
+    "required_caps": ["video_processing"],
+    "urgency": "high",
+    "region": "north",
+    "estimated_duration": 12
+  },
+  {
+    "task_id": "T002",
+    "task_type": "ml_inference",
+    "description": "Run object detection model on batch of images, needs GPU-capable edge with high RAM",
+    "required_cpu": 6,
+    "required_ram": 12,
+    "required_bw": 100,
+    "required_caps": ["ml_inference"],
+    "urgency": "medium",
+    "region": "south",
+    "estimated_duration": 8
+  },
+  {
+    "task_id": "T003",
+    "task_type": "image_classification",
+    "description": "Classify 500 images using lightweight CNN model, low resource usage",
+    "required_cpu": 2,
+    "required_ram": 4,
+    "required_bw": 50,
+    "required_caps": ["image_classification"],
+    "urgency": "low",
+    "region": "north",
+    "estimated_duration": 5
+  },
+  {
+    "task_id": "T004",
+    "task_type": "data_aggregation",
+    "description": "Aggregate sensor readings from 200 IoT devices and compute statistics",
+    "required_cpu": 2,
+    "required_ram": 4,
+    "required_bw": 150,
+    "required_caps": ["data_aggregation"],
+    "urgency": "medium",
+    "region": "east",
+    "estimated_duration": 6
+  },
+  {
+    "task_id": "T005",
+    "task_type": "compression",
+    "description": "Compress and archive large dataset before transmission to cloud",
+    "required_cpu": 3,
+    "required_ram": 6,
+    "required_bw": 300,
+    "required_caps": ["compression"],
+    "urgency": "low",
+    "region": "west",
+    "estimated_duration": 10
+  },
+  {
+    "task_id": "T006",
+    "task_type": "ml_inference",
+    "description": "Real-time anomaly detection on network traffic stream, latency-sensitive",
+    "required_cpu": 8,
+    "required_ram": 16,
+    "required_bw": 200,
+    "required_caps": ["ml_inference"],
+    "urgency": "high",
+    "region": "south",
+    "estimated_duration": 4
+  }
+]

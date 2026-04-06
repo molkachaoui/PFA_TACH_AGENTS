@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Edge Task Command Center</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{
+  --bg:#0d1117;--s1:#161b22;--s2:#1c2128;--s3:#22272e;
+  --border:#30363d;--border2:#21262d;
+  --green:#2ea043;--green2:#3fb950;
+  --blue:#1f6feb;--blue2:#58a6ff;
+  --amber:#9e6a03;--amber2:#d29922;
+  --red:#da3633;--red2:#f85149;
+  --purple2:#bc8cff;
+  --text:#e6edf3;--muted:#8b949e;--muted2:#6e7681;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:'SF Mono','Fira Code',monospace;font-size:12px}
+
+/* HEADER */
+header{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--s1);border-bottom:1px solid var(--border);flex-shrink:0}
+.hdr-left{display:flex;align-items:center;gap:10px}
+.hdr-logo{width:24px;height:24px;border:1.5px solid var(--blue2);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--blue2);font-weight:700}
+header h1{font-size:11px;font-weight:600;color:var(--text);letter-spacing:1.5px;text-transform:uppercase}
+.hdr-right{display:flex;align-items:center;gap:14px}
+.hdr-stat{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)}
+.hdr-dot{width:6px;height:6px;border-radius:50%}
+.hd-on{background:var(--green2);box-shadow:0 0 5px var(--green2)}
+.hd-warn{background:var(--amber2)}
+.hd-off{background:var(--muted2)}
+#clock{font-size:10px;color:var(--muted2)}
+
+/* LAYOUT */
+.main{display:grid;grid-template-columns:264px 1fr 264px;height:calc(100vh - 42px);overflow:hidden}
+
+/* PANELS */
+.panel{display:flex;flex-direction:column;border-right:1px solid var(--border);overflow:hidden}
+.panel:last-child{border-right:none;border-left:1px solid var(--border)}
+.ph{padding:8px 12px;background:var(--s1);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ph-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px}
+.badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:3px;text-transform:uppercase;letter-spacing:1px;margin-left:auto}
+.badge-pro{background:#0d2e1d;color:var(--green2);border:1px solid #1a5c36}
+.badge-re{background:#0d1f3c;color:var(--blue2);border:1px solid #1a3a6e}
+.pb{flex:1;overflow-y:auto;padding:10px}
+.pb::-webkit-scrollbar{width:3px}
+.pb::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+.slbl{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted2);padding:7px 0 4px}
+.sdiv{height:1px;background:var(--border2);margin:8px 0}
+
+/* NODE CARDS */
+.nc{background:var(--s2);border:1px solid var(--border2);border-radius:5px;padding:8px 10px;margin-bottom:5px;cursor:pointer;transition:border-color .15s,background .15s}
+.nc:hover{border-color:var(--border);background:var(--s3)}
+.nc.active{border-color:var(--green2);background:#0d2e1d}
+.nc-top{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.nd{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.nd-alive{background:var(--green2);box-shadow:0 0 4px var(--green2)}
+.nd-deg{background:var(--amber2);box-shadow:0 0 4px var(--amber2)}
+.nd-over{background:var(--red2);box-shadow:0 0 4px var(--red2)}
+.nd-dead{background:var(--muted2)}
+.nc-id{font-size:13px;font-weight:700}
+.nc-reg{font-size:9px;color:var(--muted);margin-left:auto;text-transform:uppercase;letter-spacing:1px}
+.nc-score{font-size:20px;font-weight:700;line-height:1;margin-bottom:5px}
+
+.bars{display:flex;flex-direction:column;gap:3px}
+.br{display:flex;align-items:center;gap:5px}
+.bl{font-size:9px;color:var(--muted2);width:22px;text-transform:uppercase}
+.bt{flex:1;height:3px;background:var(--border2);border-radius:2px;overflow:hidden}
+.bf{height:100%;border-radius:2px;transition:width .5s ease}
+.bg{background:var(--green2)}.bam{background:var(--amber2)}.brd{background:var(--red2)}
+.bv{font-size:9px;color:var(--muted2);width:26px;text-align:right}
+
+.nc-flags{display:flex;gap:3px;margin-top:5px;flex-wrap:wrap}
+.flag{font-size:8px;font-weight:700;padding:1px 5px;border-radius:2px;text-transform:uppercase;letter-spacing:.5px}
+.flag.degrading{background:#2d1f00;color:var(--amber2)}
+.flag.overloaded{background:#2d0000;color:var(--red2)}
+.flag.silent{background:#1a1a1a;color:var(--muted)}
+
+/* EXPANDED DETAIL */
+.det{background:var(--s1);border:1px solid var(--border);border-radius:5px;padding:9px;margin-top:7px}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:7px}
+.di{background:var(--s2);border-radius:4px;padding:5px 7px}
+.di-l{font-size:9px;color:var(--muted2);margin-bottom:1px}
+.di-v{font-size:11px;font-weight:600}
+.tsr{display:flex;align-items:center;justify-content:space-between;padding:4px 7px;background:var(--s2);border-radius:4px;margin-bottom:3px}
+.ts-t{font-size:10px;font-weight:600}
+.ts-r{font-size:11px;font-weight:700}
+.tp{font-size:8px;padding:1px 5px;border-radius:2px;font-weight:700;text-transform:uppercase}
+.tp.stable{background:#0d2e1d;color:var(--green2)}
+.tp.unstable{background:#2d0000;color:var(--red2)}
+.tp.insufficient_data{background:#1a1a1a;color:var(--muted)}
+
+/* LOG */
+.le{padding:5px 8px;border-left:2px solid var(--border2);border-radius:0 4px 4px 0;margin-bottom:4px;background:var(--s2);line-height:1.5}
+.le.hb{border-left-color:var(--green2)}
+.le.out{border-left-color:var(--blue2)}
+.le.sent{border-left-color:var(--purple2)}
+.le.warn{border-left-color:var(--amber2)}
+.le-ts{font-size:9px;color:var(--muted2);display:block}
+.le-edge{font-weight:700;color:var(--text)}
+.le-msg{color:var(--muted)}
+
+/* CENTER */
+.center{display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.ch{padding:8px 14px;background:var(--s1);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.ch-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--muted)}
+.alive-ct{font-size:11px;color:var(--green2)}
+#map{flex:1}
+.mf{padding:8px 14px;background:var(--s1);border-top:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.vi{display:flex;align-items:center;gap:6px;flex:1}
+.vd{width:7px;height:7px;border-radius:50%;background:var(--blue2);box-shadow:0 0 5px var(--blue2);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.vid{font-size:11px;font-weight:700;color:var(--blue2)}
+.vst{font-size:10px;color:var(--muted)}
+select,.sbtn{font-family:inherit;font-size:11px;padding:4px 8px;border-radius:4px;border:1px solid var(--border);background:var(--s2);color:var(--text);cursor:pointer}
+select:focus,.sbtn:focus{outline:none;border-color:var(--blue2)}
+.sbtn{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;transition:background .15s}
+.sbtn:hover{background:#388bfd}
+.sbtn:active{transform:scale(.97)}
+
+/* DECISION CARDS */
+.dc{background:var(--s2);border:1px solid var(--border2);border-radius:5px;padding:9px 10px;margin-bottom:5px}
+.dc.latest{border-color:var(--blue2);background:#0d1f3c}
+.dc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.dc-type{font-size:11px;font-weight:700}
+.dc-chosen{font-size:13px;font-weight:700;color:var(--blue2)}
+.dc-reason{font-size:10px;color:var(--muted);margin-bottom:4px;line-height:1.4}
+.dc-meta{display:flex;gap:8px;font-size:9px;color:var(--muted2);margin-bottom:4px}
+.ct{height:3px;background:var(--border2);border-radius:2px;overflow:hidden}
+.cf{height:100%;background:var(--blue2);border-radius:2px;transition:width .4s}
+.fb{font-size:9px;color:var(--muted2);margin-top:3px}
+
+/* PIPELINE */
+.pl{margin-bottom:6px;background:var(--s2);border:1px solid var(--border2);border-radius:5px;overflow:hidden}
+.pl.pl-ok{border-color:#1a3a6e}
+.pl.pl-abort{border-color:#3d2a00}
+.pl.pl-err{border-color:#3d0000}
+.pl.pl-run{border-color:var(--border)}
+.pl-head{display:flex;align-items:center;justify-content:space-between;padding:6px 9px;gap:6px;cursor:pointer}
+.pl-tid{font-size:10px;font-weight:700;color:var(--blue2)}
+.pl-type{font-size:9px;color:var(--muted);flex:1;margin-left:5px;text-transform:uppercase;letter-spacing:.8px}
+.pl-reg{font-size:9px;padding:1px 6px;border-radius:2px;font-weight:700;text-transform:uppercase;background:var(--s3);color:var(--muted)}
+.pl-st{font-size:8px;font-weight:700;padding:2px 6px;border-radius:2px;text-transform:uppercase;letter-spacing:.8px}
+.pl-st.completed{background:#0d2e1d;color:var(--green2)}
+.pl-st.aborted{background:#2d1f00;color:var(--amber2)}
+.pl-st.error{background:#2d0000;color:var(--red2)}
+.pl-st.running{background:#0d1f3c;color:var(--blue2)}
+.pl-ts{font-size:9px;color:var(--muted2)}
+.pl-steps{padding:0 9px 8px;display:flex;flex-direction:column;gap:3px}
+.ps{display:flex;align-items:flex-start;gap:6px;font-size:10px}
+.ps-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700}
+.ps-ok{background:#0d2e1d;color:var(--green2);border:1px solid var(--green2)}
+.ps-no{background:#2d1f00;color:var(--amber2);border:1px solid var(--amber2)}
+.ps-err{background:#2d0000;color:var(--red2);border:1px solid var(--red2)}
+.ps-name{font-size:9px;font-weight:700;color:var(--muted2);min-width:52px;padding-top:2px;text-transform:uppercase;letter-spacing:.5px}
+.ps-lbl{color:var(--muted);line-height:1.4;padding-top:1px}
+.pl-result{padding:4px 9px 8px;border-top:1px solid var(--border2);margin-top:2px}
+.pl-chosen{font-size:12px;font-weight:700;color:var(--blue2)}
+.pl-reason{font-size:9px;color:var(--muted);margin-top:2px;line-height:1.4}
+.pl-conf{height:3px;background:var(--border2);border-radius:2px;margin-top:5px;overflow:hidden}
+.pl-conf-f{height:100%;background:var(--blue2);border-radius:2px}
+.leaflet-container{background:#0d1117!important}
+.leaflet-tile{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
+.leaflet-control-attribution{background:rgba(13,17,23,.8)!important;color:var(--muted2)!important;font-size:9px!important}
+.leaflet-control-zoom a{background:var(--s1)!important;color:var(--text)!important;border-color:var(--border)!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-left">
+    <div class="hdr-logo">EC</div>
+    <h1>Edge Task Command Center</h1>
+  </div>
+  <div class="hdr-right">
+    <div class="hdr-stat"><div class="hdr-dot hd-on"></div><span id="alive-hdr">0 alive</span></div>
+    <div class="hdr-stat"><div class="hdr-dot hd-warn" id="broker-dot"></div><span>MQTT</span></div>
+    <div id="clock">--:--:--</div>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- LEFT — PROACTIVE -->
+  <div class="panel">
+    <div class="ph">
+      <span class="ph-title" style="color:var(--green2)">Proactive Agent</span>
+      <span class="badge badge-pro">RUNNING</span>
+    </div>
+    <div class="pb">
+      <div class="slbl">World model — edge nodes</div>
+      <div id="nodes-list"></div>
+      <div class="sdiv"></div>
+      <div class="slbl">Activity log</div>
+      <div id="pro-log"></div>
+    </div>
+  </div>
+
+  <!-- CENTER — MAP -->
+  <div class="center">
+    <div class="ch">
+      <span class="ch-title">Live Network Map</span>
+      <span class="alive-ct" id="alive-count">— nodes</span>
+    </div>
+    <div id="map"></div>
+    <div class="mf">
+      <div class="vi">
+        <div class="vd"></div>
+        <span class="vid">V-01</span>
+        <span class="vst" id="v-stat">patrolling...</span>
+      </div>
+      <select id="sel-type">
+        <option value="video_processing">video_processing</option>
+        <option value="image_classification">image_classification</option>
+        <option value="ml_inference">ml_inference</option>
+        <option value="data_aggregation">data_aggregation</option>
+        <option value="compression">compression</option>
+      </select>
+      <select id="sel-region">
+        <option value="north" selected>north</option>
+      </select>
+      <button class="sbtn" onclick="sendTask()">⚡ Send Task</button>
+    </div>
+  </div>
+
+  <!-- RIGHT — REACTIVE -->
+  <div class="panel">
+    <div class="ph">
+      <span class="ph-title" style="color:var(--blue2)">Reactive Agent</span>
+      <span class="badge badge-re">LISTENING</span>
+    </div>
+    <div class="pb">
+      <div class="slbl">Pipeline runs</div>
+      <div id="pipeline-log"></div>
+      <div class="sdiv"></div>
+      <div class="slbl">Latest decision</div>
+      <div id="latest-dec"></div>
+      <div class="sdiv"></div>
+      <div class="slbl">Decision history</div>
+      <div id="dec-hist"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const POLL_MS = 3000;
+const AUTO_MS = 12000;
+let nodesData = {}, mapMarkers = {}, dispatchLine = null;
+let vehicleLat = 36.7, vehicleLng = 10.1;
+let selectedId = null;
+
+// MAP
+const map = L.map('map',{zoomControl:true}).setView([35.2,9.8],6);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OSM',maxZoom:18}).addTo(map);
+
+const vIcon = L.divIcon({
+  html:`<div style="width:32px;height:32px;border-radius:50%;background:#0d1f3c;border:2px solid #58a6ff;display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:8px;font-weight:700;color:#58a6ff;box-shadow:0 0 8px #58a6ff44">V-01</div>`,
+  className:'',iconAnchor:[16,16]
+});
+const vm = L.marker([vehicleLat,vehicleLng],{icon:vIcon,zIndexOffset:1000}).addTo(map);
+
+function nIcon(n){
+  const s=n.readiness_score||0,f=n.anomaly_flags||[];
+  const c=!n.is_alive?'#6e7681':f.includes('overloaded')?'#f85149':f.includes('degrading')?'#d29922':s>.65?'#3fb950':'#d29922';
+  const ring=n.edge_id===selectedId?`<circle cx="20" cy="20" r="18" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="4 3" opacity=".7"/>`:'';
+  return L.divIcon({
+    html:`<svg width="40" height="40" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="16" fill="#161b22" stroke="${c}" stroke-width="1.5"/>
+      <circle cx="20" cy="20" r="11" fill="${c}22"/>${ring}
+      <text x="20" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="${c}" font-family="monospace">${n.edge_id}</text>
+      <text x="20" y="26" text-anchor="middle" font-size="7" fill="${c}99" font-family="monospace">${Math.round(s*100)}%</text>
+    </svg>`,className:'',iconAnchor:[20,20]
+  });
+}
+
+// CLOCK
+setInterval(()=>document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-GB'),1000);
+
+// VEHICLE MOVE — drift slightly within current region
+function moveVehicle(){
+  vehicleLat+=( Math.random()-.48)*.06;
+  vehicleLng+=(Math.random()-.45)*.06;
+  vehicleLat=Math.max(32.5,Math.min(37.5,vehicleLat));
+  vehicleLng=Math.max(7.5,Math.min(11.5,vehicleLng));
+  vm.setLatLng([vehicleLat,vehicleLng]);
+  updateRegionFromPos();
+}
+function updateRegionFromPos(){
+  document.getElementById('sel-region').value='north';
+  document.getElementById('v-stat').textContent='in north zone';
+}
+setInterval(moveVehicle,5000);
+
+// POLL
+function poll(){
+  fetch('/api/state')
+    .then(r=>r.json())
+    .then(d=>{
+      document.getElementById('broker-dot').className='hdr-dot hd-on';
+      renderNodes(d.nodes||[]);
+      renderLog(d.proactive_log||[]);
+      renderDecisions(d.decisions||[],d.latest_decision);
+      renderPipeline(d.pipeline_log||[]);
+      const alive=(d.nodes||[]).filter(n=>n.is_alive).length;
+      document.getElementById('alive-hdr').textContent=`${alive} alive`;
+      document.getElementById('alive-count').textContent=`${alive} / ${(d.nodes||[]).length} alive`;
+    })
+    .catch(()=>document.getElementById('broker-dot').className='hdr-dot hd-off');
+}
+setInterval(poll,POLL_MS);
+poll();
+
+setInterval(()=>{
+  const ts=['video_processing','image_classification','ml_inference','data_aggregation','compression'];
+  document.getElementById('sel-type').value=ts[Math.floor(Math.random()*ts.length)];
+  sendTask();
+},AUTO_MS);
+
+// RENDER NODES
+function barCls(v){return v>85?'brd':v>65?'bam':'bg'}
+function scoreColor(s){return s>.65?'var(--green2)':s>.45?'var(--amber2)':'var(--red2)'}
+function dotCls(n){
+  if(!n.is_alive)return'nd-dead';
+  const f=n.anomaly_flags||[];
+  return f.includes('overloaded')?'nd-over':f.includes('degrading')?'nd-deg':'nd-alive';
+}
+
+function renderNodes(nodes){
+  nodes.forEach(n=>nodesData[n.edge_id]=n);
+  const el=document.getElementById('nodes-list');
+  el.innerHTML=nodes.map(n=>{
+    const s=n.readiness_score||0,pct=Math.round(s*100);
+    const cpu=Math.round((n.cpu_load_pct||0)*100);
+    const ram=Math.round((n.ram_load_pct||0)*100);
+    const bw =Math.round((n.bw_load_pct||0)*100);
+    const flags=(n.anomaly_flags||[]).map(f=>`<span class="flag ${f}">${f}</span>`).join('');
+    const active=selectedId===n.edge_id?'active':'';
+
+    let det='';
+    if(selectedId===n.edge_id){
+      const hist=n.task_summaries||{};
+      const rows=Object.entries(hist).map(([tt,s])=>{
+        const r=Math.round((s.success_rate||0)*100);
+        const sc=scoreColor(s.success_rate||0);
+        const stab=s.stability||'insufficient_data';
+        return`<div class="tsr"><span class="ts-t">${tt}</span><span class="ts-r" style="color:${sc}">${r}%</span><span class="tp ${stab}">${stab}</span></div>`;
+      }).join('');
+      det=`<div class="det">
+        <div class="dg">
+          <div class="di"><div class="di-l">Stability</div><div class="di-v">${n.resource_stability||'—'}</div></div>
+          <div class="di"><div class="di-l">Drift</div><div class="di-v">${n.drift_tendency||'—'}</div></div>
+          <div class="di"><div class="di-l">Recovery</div><div class="di-v">${n.recovery_speed||'—'}</div></div>
+          <div class="di"><div class="di-l">Heartbeat</div><div class="di-v">${n.heartbeat_regularity||'—'}</div></div>
+        </div>
+        <div class="slbl" style="padding-top:2px">History per task type</div>
+        ${rows||'<div style="color:var(--muted2);font-size:10px">No history yet</div>'}
+      </div>`;
+    }
+
+    return`<div class="nc ${active}" onclick="selectNode('${n.edge_id}')">
+      <div class="nc-top">
+        <div class="nd ${dotCls(n)}"></div>
+        <div class="nc-id">${n.edge_id}</div>
+        <div class="nc-reg">${n.region||''}</div>
+      </div>
+      <div class="nc-score" style="color:${scoreColor(s)}">${pct}<span style="font-size:11px;color:var(--muted)"> / 100</span></div>
+      <div class="bars">
+        <div class="br"><span class="bl">CPU</span><div class="bt"><div class="bf ${barCls(cpu)}" style="width:${cpu}%"></div></div><span class="bv">${cpu}%</span></div>
+        <div class="br"><span class="bl">RAM</span><div class="bt"><div class="bf ${barCls(ram)}" style="width:${ram}%"></div></div><span class="bv">${ram}%</span></div>
+        <div class="br"><span class="bl">BW</span><div class="bt"><div class="bf ${barCls(bw)}"  style="width:${bw}%"></div></div><span class="bv">${bw}%</span></div>
+      </div>
+      ${flags?`<div class="nc-flags">${flags}</div>`:''}
+      ${det}
+    </div>`;
+  }).join('');
+
+  nodes.forEach(n=>{
+    if(!n.latitude||!n.longitude)return;
+    if(mapMarkers[n.edge_id]){
+      mapMarkers[n.edge_id].setLatLng([n.latitude,n.longitude]);
+      mapMarkers[n.edge_id].setIcon(nIcon(n));
+    }else{
+      mapMarkers[n.edge_id]=L.marker([n.latitude,n.longitude],{icon:nIcon(n)})
+        .addTo(map)
+        .bindTooltip(`${n.edge_id} · ${n.region} · ${Math.round((n.readiness_score||0)*100)}%`)
+        .on('click',()=>selectNode(n.edge_id));
+    }
+  });
+}
+
+function selectNode(id){
+  selectedId=selectedId===id?null:id;
+  Object.entries(mapMarkers).forEach(([eid,m])=>{if(nodesData[eid])m.setIcon(nIcon(nodesData[eid]))});
+  renderNodes(Object.values(nodesData));
+}
+
+// LOG
+function renderLog(entries){
+  document.getElementById('pro-log').innerHTML=entries.slice(-20).reverse().map(e=>{
+    const t=new Date(e.ts).toLocaleTimeString('en-GB');
+    const cls=e.event==='outcome'?'out':e.event==='task_sent'?'sent':e.event==='heartbeat'?'hb':'warn';
+    return`<div class="le ${cls}"><span class="le-ts">${t}</span><span class="le-edge"> ${e.edge_id}</span><span class="le-msg"> · ${e.detail}</span></div>`;
+  }).join('');
+}
+
+// DECISIONS
+function decCard(d,latest){
+  const conf=d.confidence?Math.round(d.confidence*100):0;
+  const t=d.ts?new Date(d.ts).toLocaleTimeString('en-GB'):'';
+  return`<div class="dc ${latest?'latest':''}">
+    <div class="dc-top"><span class="dc-type">${d.task_type||'—'}</span><span class="dc-chosen">→ ${d.chosen_edge||'—'}</span></div>
+    <div class="dc-reason">${d.reason||''}</div>
+    <div class="dc-meta"><span>${t}</span><span>conf: ${conf}%</span><span>cands: ${(d.candidates||[]).join(', ')}</span></div>
+    <div class="ct"><div class="cf" style="width:${conf}%"></div></div>
+    ${d.fallback_edge?`<div class="fb">fallback: ${d.fallback_edge}</div>`:''}
+  </div>`;
+}
+
+function renderDecisions(decisions,latest){
+  if(latest){
+    document.getElementById('latest-dec').innerHTML=decCard(latest,true);
+    drawLine(latest.chosen_edge);
+  }
+  document.getElementById('dec-hist').innerHTML=decisions.slice(-20).reverse()
+    .filter(d=>!latest||d.task_id!==latest.task_id).slice(0,12)
+    .map(d=>decCard(d,false)).join('');
+}
+
+function drawLine(edgeId){
+  if(dispatchLine){map.removeLayer(dispatchLine);dispatchLine=null}
+  const n=nodesData[edgeId];
+  if(!n||!n.latitude)return;
+  dispatchLine=L.polyline([[vehicleLat,vehicleLng],[n.latitude,n.longitude]],
+    {color:'#58a6ff',weight:1.5,opacity:.85,dashArray:'7 4'}).addTo(map);
+  setTimeout(()=>{if(dispatchLine){map.removeLayer(dispatchLine);dispatchLine=null}},5000);
+}
+
+// PIPELINE
+const STEP_NAMES = {
+  geo_filter: 'GEO',
+  live_filter:'LIVE',
+  snapshot:   'SNAP',
+  rag:        'RAG',
+  llm:        'LLM',
+  validate:   'VAL',
+  dispatch:   'SEND',
+  error:      'ERR',
+};
+
+function renderPipeline(runs){
+  document.getElementById('pipeline-log').innerHTML = runs.slice(0,8).map(r=>{
+    const stCls = r.status==='completed'?'pl-ok':r.status==='aborted'?'pl-abort':r.status==='error'?'pl-err':'pl-run';
+    const t = r.ts ? new Date(r.ts).toLocaleTimeString('en-GB') : '';
+    const steps = (r.steps||[]).map(s=>{
+      const dotCls = s.ok ? 'ps-ok' : (s.step==='error'?'ps-err':'ps-no');
+      const icon   = s.ok ? '✓' : '✗';
+      const name   = STEP_NAMES[s.step] || s.step.toUpperCase();
+      return `<div class="ps">
+        <div class="ps-dot ${dotCls}">${icon}</div>
+        <span class="ps-name">${name}</span>
+        <span class="ps-lbl">${s.label||''}</span>
+      </div>`;
+    }).join('');
+
+    const resultHtml = r.chosen_edge ? `
+      <div class="pl-result">
+        <div class="pl-chosen">→ ${r.chosen_edge} <span style="font-size:10px;color:var(--muted);font-weight:400">(${Math.round((r.confidence||0)*100)}% conf)</span></div>
+        <div class="pl-reason">${r.reason||''}</div>
+        <div class="pl-conf"><div class="pl-conf-f" style="width:${Math.round((r.confidence||0)*100)}%"></div></div>
+      </div>` : '';
+
+    return `<div class="pl ${stCls}">
+      <div class="pl-head">
+        <span class="pl-tid">${(r.task_id||'').slice(0,14)}</span>
+        <span class="pl-type">${r.task_type||''}</span>
+        <span class="pl-reg">${r.region||''}</span>
+        <span class="pl-st ${r.status}">${r.status}</span>
+        <span class="pl-ts">${t}</span>
+      </div>
+      <div class="pl-steps">${steps}</div>
+      ${resultHtml}
+    </div>`;
+  }).join('') || '<div style="color:var(--muted2);font-size:10px;padding:6px 0">Waiting for first task...</div>';
+}
+
+// TASK LAT/LNG per task_id — populated from tasks_data equivalent in flask
+const TASK_LOCATIONS = {
+  "video_processing":    {"north": [36.806, 10.181]},
+  "image_classification":{"north": [36.720, 10.050]},
+  "ml_inference":        {"north": [37.050, 10.450]},
+  "data_aggregation":    {"north": [36.650, 9.900]},
+  "compression":         {"north": [36.820, 9.600]},
+};
+
+function sendTask(){
+  const type   = document.getElementById('sel-type').value;
+  const region = document.getElementById('sel-region').value;
+
+  // move vehicle to task location
+  const loc = (TASK_LOCATIONS[type]||{})[region];
+  if(loc){
+    vehicleLat = loc[0] + (Math.random()-.5)*.05;
+    vehicleLng = loc[1] + (Math.random()-.5)*.05;
+    vm.setLatLng([vehicleLat, vehicleLng]);
+    map.panTo([vehicleLat, vehicleLng]);
+  }
+
+  document.getElementById('v-stat').textContent=`dispatching ${type}...`;
+  fetch('/api/send_task',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({task_type:type,region,vehicle_id:'V-01'})})
+    .then(r=>r.json())
+    .then(()=>setTimeout(()=>{document.getElementById('v-stat').textContent=`in ${region} zone`;poll()},1500))
+    .catch(e=>console.error(e));
+}
+</script>
+</body>
+</html>

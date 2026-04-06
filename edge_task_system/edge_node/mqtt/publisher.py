@@ -103,7 +103,7 @@ class Publisher:
               f"success={outcome.success} actual={outcome.actual_duration}s")
 
     def start(self):
-      print(f"[{self.edge_id}] agent started · publishing every {REPORT_INTERVAL}s")
-      while True:
-        self.publish_report()
-        time.sleep(REPORT_INTERVAL) # ← this line is wrongly outside the method
+        print(f"[{self.edge_id}] agent started · publishing every {REPORT_INTERVAL}s")
+        while True:
+            self.publish_report()
+            time.sleep(REPORT_INTERVAL)

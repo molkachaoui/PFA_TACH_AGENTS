@@ -1,28 +1,26 @@
 # edge_server/main.py
 # ─────────────────────────────────────────────
 # Entry point for the edge server.
-# Instantiates all components in dependency
-# order and starts both agent loops.
-#
 # Startup order:
-#   1. memory layer
-#   2. RAG pipeline
-#   3. LLM layer
-#   4. tools
-#   5. agents
-#   6. MQTT listener (last — starts message flow)
+#   1. dashboard state (shared dict)
+#   2. world model
+#   3. RAG pipeline
+#   4. LLM layer
+#   5. tools
+#   6. agents
+#   7. MQTT listener
+#   8. Flask dashboard (background thread)
 # ─────────────────────────────────────────────
 
 import sys
 import time
+import json
+import threading
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-# ── memory ────────────────────────────────────
-from edge_server.memory.shared_memory    import SharedMemory
-from edge_server.memory.affinity_table   import AffinityTable
-from edge_server.memory.reliability_index import ReliabilityIndex
-from edge_server.memory.anomaly_store    import AnomalyStore
+# ── world model ───────────────────────────────
+from edge_server.memory.world_model import WorldModel
 
 # ── rag ───────────────────────────────────────
 from edge_server.rag.embedder     import Embedder
@@ -31,17 +29,14 @@ from edge_server.rag.indexer      import Indexer
 from edge_server.rag.retriever    import Retriever
 
 # ── llm ───────────────────────────────────────
-from edge_server.llm.llm_client             import LLMClient
-from edge_server.llm.prompt_builder         import PromptBuilder
-from edge_server.llm.response_parser        import ResponseParser
+from edge_server.llm.llm_client              import LLMClient
+from edge_server.llm.prompt_builder          import PromptBuilder
+from edge_server.llm.response_parser         import ResponseParser
 from edge_server.llm.hallucination_validator import HallucinationValidator
 
-# ── tools ─────────────────────────────────────
-from edge_server.tools.geo_filter       import GeoFilter
-from edge_server.tools.resource_filter  import ResourceFilter
-from edge_server.tools.memory_reader    import MemoryReader
-from edge_server.tools.rag_retriever    import RAGRetriever
-from edge_server.tools.dispatcher       import Dispatcher
+# ── tools (geo_filter still used by reactive agent) ──
+from edge_server.tools.geo_filter  import GeoFilter
+from edge_server.tools.dispatcher  import Dispatcher
 
 # ── agents ────────────────────────────────────
 from edge_server.agents.reactive_agent  import ReactiveAgent
@@ -51,93 +46,116 @@ from edge_server.agents.proactive_agent import ProactiveAgent
 from edge_server.mqtt.event_router    import EventRouter
 from edge_server.mqtt.broker_listener import BrokerListener
 
+# ── dashboard ─────────────────────────────────
+from edge_server.dashboard.flask_server import create_flask_app
+
+SEED_PATH = Path(__file__).parent.parent / "data" / "edges_history_seed.json"
+
 
 def main():
     print("=" * 50)
     print("  edge server starting")
     print("=" * 50)
 
-    # ── 1. memory ─────────────────────────────
-    print("\n[main] initialising memory layer ...")
-    shared_memory     = SharedMemory()
-    affinity_table    = AffinityTable()
-    reliability_index = ReliabilityIndex()
-    anomaly_store     = AnomalyStore()
+    # ── 1. shared dashboard state ─────────────
+    # Simple dict shared between agents and Flask.
+    # Agents write → Flask reads on every GET.
+    dashboard_state = {
+        "nodes":           {},
+        "decisions":       [],
+        "latest_decision": None,
+        "proactive_log":   [],
+    }
 
-    # ── 2. RAG pipeline ───────────────────────
+    # ── 2. world model ────────────────────────
+    print("\n[main] initialising world model ...")
+    world_model = WorldModel()
+
+    # bootstrap history from seed file
+    if SEED_PATH.exists():
+        with open(SEED_PATH) as f:
+            seeds = json.load(f)
+        world_model.bootstrap_history(seeds)
+        # also populate dashboard nodes dict from seed
+        for edge_id in world_model.get_all_node_ids():
+            node = world_model.get_node_dict(edge_id)
+            if node:
+                dashboard_state["nodes"][edge_id] = node
+    else:
+        print(f"[main] no seed file at {SEED_PATH}")
+
+    # ── 3. RAG pipeline ───────────────────────
     print("\n[main] initialising RAG pipeline ...")
     embedder     = Embedder()
     vector_store = VectorStore()
     indexer      = Indexer(embedder, vector_store)
     retriever    = Retriever(embedder, vector_store)
 
-    # bootstrap RAG with seed data on first run
+    # bootstrap ChromaDB from seed (existing logic unchanged)
     indexer.bootstrap_from_seed()
 
-    # ── 3. LLM layer ──────────────────────────
+    # ── 4. LLM layer ──────────────────────────
     print("\n[main] initialising LLM layer ...")
-    llm_client  = LLMClient()
+    llm_client     = LLMClient()
     prompt_builder = PromptBuilder()
-    parser      = ResponseParser()
-    validator   = HallucinationValidator()
+    parser         = ResponseParser()
+    validator      = HallucinationValidator()
 
-    # ── 4. tools ──────────────────────────────
+    # ── 5. tools ──────────────────────────────
     print("\n[main] initialising tools ...")
-    geo_filter      = GeoFilter()
-    resource_filter = ResourceFilter()
-    memory_reader   = MemoryReader(
-        shared_memory, affinity_table, reliability_index, anomaly_store
-    )
-    rag_retriever   = RAGRetriever(retriever)
+    geo_filter = GeoFilter()
+    dispatcher = None   # wired after broker connects
 
-    # dispatcher needs MQTT client — set after broker connects
-    # placeholder until broker_listener is ready
-    dispatcher = None
-
-    # ── 5. agents ─────────────────────────────
+    # ── 6. agents ─────────────────────────────
     print("\n[main] initialising agents ...")
 
     proactive_agent = ProactiveAgent(
-        shared_memory, anomaly_store,
-        affinity_table, reliability_index, indexer
+        world_model     = world_model,
+        indexer         = indexer,
+        dashboard_state = dashboard_state,
     )
 
     reactive_agent = ReactiveAgent(
-        shared_memory   = shared_memory,
+        world_model     = world_model,
         geo_filter      = geo_filter,
-        resource_filter = resource_filter,
-        memory_reader   = memory_reader,
-        retriever       = rag_retriever,
+        resource_filter = None,          # now handled internally
+        retriever       = retriever,
         prompt_builder  = prompt_builder,
         llm_client      = llm_client,
         response_parser = parser,
         validator       = validator,
-        dispatcher      = dispatcher,   # updated below
-        indexer         = indexer,
-        affinity_table  = affinity_table,
-        reliability_index = reliability_index
+        dispatcher      = dispatcher,
+        dashboard_state = dashboard_state,
     )
 
-    # ── 6. MQTT ───────────────────────────────
+    # ── 7. MQTT ───────────────────────────────
     print("\n[main] connecting to MQTT broker ...")
-
-    event_router = EventRouter(shared_memory, reactive_agent, proactive_agent)
+    event_router = EventRouter(world_model, reactive_agent, proactive_agent)
     broker       = BrokerListener(event_router)
     broker.start()
 
-    # now wire dispatcher with real MQTT client
-    dispatcher = Dispatcher(broker.get_client(), shared_memory)
+    # wire dispatcher with real MQTT client
+    dispatcher = Dispatcher(broker.get_client(), world_model)
     reactive_agent.dispatcher = dispatcher
 
-    # ── start proactive loop ──────────────────
+    # start proactive background loop
     proactive_agent.start()
+
+    # ── 8. Flask dashboard ────────────────────
+    print("\n[main] starting dashboard ...")
+    app = create_flask_app(dashboard_state, world_model)
+    flask_thread = threading.Thread(
+        target=lambda: app.run(host="0.0.0.0", port=5050, debug=False, use_reloader=False),
+        daemon=True
+    )
+    flask_thread.start()
+    print("[main] dashboard → http://localhost:5050")
 
     print("\n" + "=" * 50)
     print("  edge server ready")
-    print("  waiting for edge reports and tasks ...")
+    print("  dashboard → http://localhost:5050")
     print("=" * 50 + "\n")
 
-    # keep main thread alive
     try:
         while True:
             time.sleep(1)

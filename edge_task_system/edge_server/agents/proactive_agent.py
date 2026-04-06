@@ -1,14 +1,16 @@
 # edge_server/agents/proactive_agent.py
 # ─────────────────────────────────────────────
-# Runs in background every 60s.
-# Watches the edge network and keeps shared
-# memory accurate — independent of tasks.
+# Sole writer of the World Model.
+# Two triggers + one background loop:
 #
-# Does 4 things every cycle:
-#   1. detects silent edges (dead)
-#   2. detects degrading edges (drift)
-#   3. updates affinity + reliability from outcomes
-#   4. logs network health summary
+#   on_heartbeat()  → called by event_router
+#                     on every edge/state/EN
+#
+#   on_outcome()    → called by event_router
+#                     on every edge/outcome/EN
+#
+#   _loop()         → background thread every 60s
+#                     silence detection only
 # ─────────────────────────────────────────────
 
 import threading
@@ -16,24 +18,86 @@ import time
 from datetime import datetime, timezone
 
 CYCLE_INTERVAL = 60   # seconds
-SILENCE_THRESHOLD = 120   # seconds before edge marked dead
 
 
 class ProactiveAgent:
 
-    def __init__(self, shared_memory, anomaly_store,
-                 affinity_table, reliability_index, indexer):
-        self.memory      = shared_memory
-        self.anomaly     = anomaly_store
-        self.affinity    = affinity_table
-        self.reliability = reliability_index
-        self.indexer     = indexer
+    def __init__(self, world_model, indexer, dashboard_state: dict):
+        self.world_model     = world_model
+        self.indexer         = indexer
+        self.dashboard_state = dashboard_state   # shared dict → Flask reads this
 
     def start(self):
-        """ Starts the background monitoring loop. """
         t = threading.Thread(target=self._loop, daemon=True)
         t.start()
         print("[proactive_agent] started · cycle every 60s")
+
+    # ── Trigger 1: heartbeat ──────────────────
+
+    def on_heartbeat(self, report: dict):
+        """
+        Called by event_router on every edge/state/EN.
+        Updates IDENTITY + LIVE STATE + LEARNED.
+        """
+        edge_id = report.get("edge_id", "?")
+
+        # 1. write to World Model
+        self.world_model.on_heartbeat(report)
+
+        # 2. push update to dashboard state
+        self._push_node_to_dashboard(edge_id)
+
+        # 3. log activity
+        flags = report.get("anomaly_flag", "none")
+        score = report.get("readiness_score", 0.0)
+        self._log_activity(
+            edge_id = edge_id,
+            event   = "heartbeat",
+            detail  = f"score={score:.2f} flags={flags}"
+        )
+
+        print(f"[proactive_agent] heartbeat · {edge_id} "
+              f"score={score:.2f} flags={flags}")
+
+    # ── Trigger 2: outcome ────────────────────
+
+    def on_outcome(self, data: dict):
+        """
+        Called by event_router on every edge/outcome/EN.
+        Updates HISTORY + syncs ChromaDB async.
+        """
+        edge_id   = data.get("edge_id", "?")
+        task_type = data.get("task_type", "?")
+        success   = data.get("success", False)
+        if isinstance(success, str):
+            success = success.lower() == "true"
+            data["success"] = success
+
+        # 1. write episode to World Model
+        self.world_model.on_outcome(data)
+
+        # 2. push updated node to dashboard
+        self._push_node_to_dashboard(edge_id)
+
+        # 3. sync ChromaDB asynchronously — never block World Model
+        t = threading.Thread(
+            target=self._sync_chromadb,
+            args=(data,),
+            daemon=True
+        )
+        t.start()
+
+        # 4. log activity
+        self._log_activity(
+            edge_id = edge_id,
+            event   = "outcome",
+            detail  = f"task={task_type} success={success}"
+        )
+
+        print(f"[proactive_agent] outcome · {edge_id} "
+              f"task={task_type} success={success}")
+
+    # ── background loop ───────────────────────
 
     def _loop(self):
         while True:
@@ -41,59 +105,55 @@ class ProactiveAgent:
             self._run_cycle()
 
     def _run_cycle(self):
-        print(f"\n[proactive_agent] ── cycle {datetime.now(timezone.utc).isoformat()} ──")
+        print(f"\n[proactive_agent] ── cycle "
+              f"{datetime.now(timezone.utc).isoformat()} ──")
 
-        alive_edges = self.memory.get_alive_edges(max_age_seconds=SILENCE_THRESHOLD)
-        all_edges   = self.memory.get_all()
+        # silence detection — only job of the loop
+        self.world_model.check_silence_all()
 
-        # ── detect silent edges ───────────────
-        for edge_id in all_edges:
-            if not any(e["edge_id"] == edge_id for e in alive_edges):
-                self.anomaly.set_flag(edge_id, "silent", severity="high")
-                print(f"[proactive_agent] {edge_id} silent → flagged")
+        # push all nodes to dashboard after silence check
+        all_states = self.world_model.get_all_states()
+        for edge_id in all_states:
+            self._push_node_to_dashboard(edge_id)
 
-        # ── detect degrading / overloaded edges ─
-        for edge in alive_edges:
-            edge_id  = edge["edge_id"]
-            anomaly  = edge.get("anomaly_flag", "none")
-
-            if anomaly in ("degrading", "overloaded"):
-                severity = "high" if anomaly == "overloaded" else "medium"
-                self.anomaly.set_flag(edge_id, anomaly, severity)
-                print(f"[proactive_agent] {edge_id} anomaly={anomaly} → flagged")
-            else:
-                # clear flag if edge recovered
-                if self.anomaly.is_flagged(edge_id):
-                    self.anomaly.clear_flag(edge_id)
-                    print(f"[proactive_agent] {edge_id} recovered → flag cleared")
-
-        # ── network health summary ────────────
-        flagged = self.anomaly.get_all_flagged()
-        print(f"[proactive_agent] alive={len(alive_edges)} "
-              f"total={len(all_edges)} "
+        alive = [
+            e for e in all_states.values()
+            if e["live_state"]["is_alive"]
+               and "silent" not in e["live_state"]["anomaly_flags"]
+        ]
+        flagged = [
+            e for e in all_states.values()
+            if e["live_state"]["anomaly_flags"]
+        ]
+        print(f"[proactive_agent] alive={len(alive)} "
+              f"total={len(all_states)} "
               f"flagged={len(flagged)}")
 
-        rel = self.reliability.get_all()
-        for edge_id, score in rel.items():
-            print(f"  {edge_id} reliability={score}")
+    # ── internal helpers ──────────────────────
 
-    def handle_outcome(self, data: dict):
-        """
-        Called by event_router when edge/outcome/+ fires.
-        Updates affinity, reliability, and RAG store.
-        """
-        edge_id   = data.get("edge_id")
-        task_type = data.get("task_type")
-        success   = data.get("success", False)
-        if isinstance(success, str):
-            success = success.lower() == "true"
+    def _sync_chromadb(self, data: dict):
+        """ Async ChromaDB sync — fire and forget """
+        try:
+            self.indexer.index_outcome_dict(data)
+        except Exception as e:
+            print(f"[proactive_agent] chromadb sync error: {e}")
 
-        # update memory
-        self.affinity.update(edge_id, task_type, success)
-        self.reliability.update(edge_id, success)
+    def _push_node_to_dashboard(self, edge_id: str):
+        """ Writes latest node state into shared dashboard dict """
+        node = self.world_model.get_node_dict(edge_id)
+        if node:
+            self.dashboard_state["nodes"][edge_id] = node
 
-        # update RAG store
-        self.indexer.index_outcome_dict(data)
-
-        print(f"[proactive_agent] outcome indexed · "
-              f"{edge_id} {task_type} success={success}")
+    def _log_activity(self, edge_id: str, event: str, detail: str):
+        """ Appends one entry to proactive activity log """
+        entry = {
+            "ts":      datetime.now(timezone.utc).isoformat(),
+            "edge_id": edge_id,
+            "event":   event,
+            "detail":  detail,
+        }
+        log = self.dashboard_state.setdefault("proactive_log", [])
+        log.append(entry)
+        # keep last 100 entries only
+        if len(log) > 100:
+            self.dashboard_state["proactive_log"] = log[-100:]

@@ -42,9 +42,3 @@ class Dispatcher:
             f"             reason: {reason}\n"
             f"             fallback: {fallback_edge}"
         )
-
-        # mark edge as busy in shared memory
-        edge_state = self.memory.get_edge(chosen_edge)
-        if edge_state:
-            edge_state["status"] = "busy"
-            self.memory.update_edge(chosen_edge, edge_state)

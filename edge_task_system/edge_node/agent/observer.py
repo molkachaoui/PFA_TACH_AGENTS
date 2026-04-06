@@ -12,12 +12,22 @@ import time
 UPDATE_INTERVAL = 30  # seconds
 
 EDGE_PROFILES = {
-    "E1": {"base_load": 0.15, "variance": 0.08, "reliability": 0.96},
-    "E2": {"base_load": 0.50, "variance": 0.15, "reliability": 0.88},
-    "E3": {"base_load": 0.70, "variance": 0.12, "reliability": 0.91},
-    "E4": {"base_load": 0.30, "variance": 0.10, "reliability": 0.94},
-    "E5": {"base_load": 0.40, "variance": 0.35, "reliability": 0.78},
-    "E6": {"base_load": 0.20, "variance": 0.10, "reliability": 0.97},
+    # north — high / medium / low
+    "E1":  {"base_load": 0.15, "variance": 0.07, "reliability": 0.97},  # high-end, light load
+    "E2":  {"base_load": 0.45, "variance": 0.12, "reliability": 0.90},  # medium, moderate load
+    "E3":  {"base_load": 0.72, "variance": 0.15, "reliability": 0.80},  # low-end, heavy load
+    # south — high / medium / low
+    "E4":  {"base_load": 0.20, "variance": 0.08, "reliability": 0.96},  # high-end, light load
+    "E5":  {"base_load": 0.50, "variance": 0.18, "reliability": 0.88},  # medium, moderate load
+    "E6":  {"base_load": 0.75, "variance": 0.12, "reliability": 0.75},  # low-end, heavy load
+    # east — high / medium / low
+    "E7":  {"base_load": 0.25, "variance": 0.09, "reliability": 0.95},  # high-end, light load
+    "E8":  {"base_load": 0.55, "variance": 0.14, "reliability": 0.86},  # medium, moderate load
+    "E9":  {"base_load": 0.80, "variance": 0.10, "reliability": 0.72},  # low-end, very heavy
+    # west — high / medium / low
+    "E10": {"base_load": 0.18, "variance": 0.08, "reliability": 0.98},  # high-end, very light
+    "E11": {"base_load": 0.40, "variance": 0.13, "reliability": 0.91},  # medium, light-moderate
+    "E12": {"base_load": 0.78, "variance": 0.11, "reliability": 0.74},  # low-end, very heavy
 }
 
 
